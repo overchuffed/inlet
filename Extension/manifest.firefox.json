@@ -1,0 +1,13 @@
+{
+  "manifest_version": 2,
+  "name": "Inlet Bridge",
+  "version": "0.1.0",
+  "description": "Connects YouTube and YouTube Music to the Inlet notch app on this Mac.",
+  "browser_specific_settings": { "gecko": { "id": "inlet-bridge@local.inlet", "strict_min_version": "115.0" } },
+  "background": { "scripts": ["config.js", "background.js"], "persistent": true },
+  "permissions": ["tabs", "https://music.youtube.com/*", "https://www.youtube.com/*"],
+  "content_scripts": [
+    { "matches": ["https://music.youtube.com/*", "https://www.youtube.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "web_accessible_resources": ["page.js"]
+}
