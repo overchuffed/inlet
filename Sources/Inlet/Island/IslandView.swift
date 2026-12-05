@@ -196,7 +196,7 @@ struct ExpandedView: View {
             .frame(height: model.notch.height)
 
             HStack(alignment: .top, spacing: 16) {
-                NowPlayingCard().frame(width: 300)
+                NowPlayingCard().frame(width: 280)
                 Rectangle().fill(.white.opacity(0.08)).frame(width: 1)
                 VStack(alignment: .leading, spacing: 8) {
                     if !model.dragActive {
@@ -231,8 +231,8 @@ struct ExpandedView: View {
             }
             .frame(maxHeight: .infinity)
         }
-        .padding(.horizontal, 18)
-        .padding(.bottom, 16)
+        .padding(.horizontal, 26)
+        .padding(.bottom, 18)
         .onDrop(of: [.fileURL], isTargeted: $dropTargeted) { providers in
             for p in providers {
                 _ = p.loadObject(ofClass: URL.self) { url, _ in
@@ -429,7 +429,7 @@ struct QuickActions: View {
     @ObservedObject var cleaner = Cleaner.shared
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 6) {
             if timer.running {
                 Button { timer.stop() } label: { Label(timer.label, systemImage: "stop.fill") }
                     .buttonStyle(PillButton(color: .orange))
@@ -440,8 +440,9 @@ struct QuickActions: View {
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                     .buttonStyle(PillButton(color: .orange))
             }
-            Button { utils.keepAwake.toggle() } label: { Label("Awake", systemImage: utils.keepAwake ? "cup.and.saucer.fill" : "cup.and.saucer") }
+            Button { utils.keepAwake.toggle() } label: { Label("Awake", systemImage: utils.keepAwake ? "cup.and.saucer.fill" : "cup.and.saucer").labelStyle(.iconOnly) }
                 .buttonStyle(PillButton(color: utils.keepAwake ? .yellow : .gray, filled: utils.keepAwake))
+                .help(utils.keepAwake ? "Keeping the Mac awake" : "Keep the Mac awake")
             Button { wp.manualPause.toggle() } label: {
                 Label("Wallpaper", systemImage: wp.manualPause ? "play.rectangle.fill" : "pause.rectangle.fill").labelStyle(.iconOnly)
             }
@@ -450,7 +451,7 @@ struct QuickActions: View {
             Button { AirDrop.shareClipboard() } label: { Label("AirDrop clipboard", systemImage: "airplayaudio").labelStyle(.iconOnly) }
                 .buttonStyle(PillButton(color: .blue))
                 .help("AirDrop what’s on the clipboard")
-            Button { Cleaner.shared.show() } label: { Label(Cleaner.format(cleaner.freeBytes), systemImage: "sparkles") }
+            Button { Cleaner.shared.show() } label: { Label(Cleaner.short(cleaner.freeBytes), systemImage: "sparkles") }
                 .buttonStyle(PillButton(color: cleaner.freeBytes < 20_000_000_000 ? .red : .mint))
                 .help("Clean up developer caches")
             Spacer(minLength: 0)

@@ -24,7 +24,7 @@ final class IslandController {
     private var scrollX: CGFloat = 0
     private var scrollLocked = false
     private var bag = Set<AnyCancellable>()
-    private let canvas = CGSize(width: 900, height: 360)
+    private let canvas = CGSize(width: 1040, height: 380)
     private var dragPasteboardCount = NSPasteboard(name: .drag).changeCount
 
     static func preferredScreen() -> NSScreen {

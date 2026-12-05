@@ -138,6 +138,11 @@ final class Cleaner: ObservableObject {
         return total
     }
 
+    static func short(_ b: Int64) -> String {
+        let gb = Double(b) / 1_000_000_000
+        return gb >= 1000 ? String(format: "%.1f TB", gb / 1000) : String(format: "%.0f GB", gb)
+    }
+
     static func format(_ b: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: b, countStyle: .file)
     }

@@ -97,7 +97,7 @@ final class IslandModel: ObservableObject {
         case .idle: return hasNotch ? CGSize(width: notch.width + f, height: notch.height) : CGSize(width: notch.width, height: 0)
         case .ears: return CGSize(width: notch.width + earWidth * 2 + f, height: notch.height)
         case .hud: return CGSize(width: notch.width + 160 + f, height: notch.height)
-        case .expanded: return CGSize(width: max(notch.width + 520, 740), height: notch.height + 200)
+        case .expanded: return CGSize(width: max(notch.width + 640, 820), height: notch.height + 204)
         case .ask: return CGSize(width: max(notch.width + 330, 580), height: notch.height + 140)
         }
     }

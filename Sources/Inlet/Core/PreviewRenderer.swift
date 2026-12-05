@@ -20,7 +20,7 @@ enum PreviewRenderer {
                 LinearGradient(colors: [Color(white: 0.55), Color(white: 0.35)], startPoint: .top, endPoint: .bottom)
                 IslandView(model: model)
             }
-            .frame(width: 900, height: 300)
+            .frame(width: 1040, height: 300)
             let r = ImageRenderer(content: view)
             r.scale = 2
             if let img = r.nsImage, let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),
